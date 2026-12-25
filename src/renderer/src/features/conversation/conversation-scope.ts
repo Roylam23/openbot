@@ -1304,7 +1304,7 @@ export function createConversationViewScope(props: ConversationProps) {
     setChatSearchTotal,
     setActiveChatSearchIndex,
   });
-  const { closeChatSearch, moveChatSearch, setChatSearchInputElement } = search;
+  const { closeChatSearch, moveChatSearch, remoteSearchFailed: chatSearchFailed, setChatSearchInputElement } = search;
   const [threadSearchOpen, setThreadSearchOpen] = createSignal(false);
   const [threadSearchQuery, setThreadSearchQuery] = createSignal("");
   const [threadSearchMatches, setThreadSearchMatches] = createSignal<ChatSearchMatch[]>([]);
@@ -3773,6 +3773,7 @@ export function createConversationViewScope(props: ConversationProps) {
     chatSearchMatches,
     chatSearchOpen,
     chatSearchQuery,
+    chatSearchFailed,
     chatSearchTotal,
     closeBrowserTab,
     takeBrowserControl,
